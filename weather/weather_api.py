@@ -9,7 +9,12 @@ CITY = "Kathmandu"
 
 url = f"http://api.openweathermap.org/data/2.5/weather?q={CITY}&appid={API_KEY}&units=metric"
 
-response = requests.get(url)
-data = response.json()
+def fetch_weather():
+    response = requests.get(url)
+    data =response.json()
 
-print(data)
+    if response.status_code != 200:
+        print(f"API ERROR:", data)
+        return None
+    
+    return data
